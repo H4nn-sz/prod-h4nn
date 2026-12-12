@@ -74,8 +74,12 @@
   }
 
   async function showPrices() {
-    const list = C.services.map((s) => `• <strong>${H.escapeHtml(s.name)}</strong> (${H.escapeHtml(s.duration)})\n   ${H.price(s)}`).join("\n");
-    await bot(`Estos son mis servicios:\n\n${list}\n\nSe separa con ${C.payments.depositPercent}% de adelanto.`, 600);
+    const cur = C.currencySymbol;
+    const services = C.services.map((s) => `• ${H.escapeHtml(s.name)}: ${H.price(s)}`).join("\n");
+    const beats = C.beats.map((b) => `• ${H.escapeHtml(b.name)}: ${cur} ${b.pricePEN}`).join("\n");
+    const plugins = C.plugins.map((p) => `• ${H.escapeHtml(p.name)}: ${cur} ${p.pricePEN} / US$ ${p.priceUSD}`).join("\n");
+    await bot(`<strong>Servicios</strong>\n${services}\n\n<strong>Licencias de beats</strong>\n${beats}\n\n<strong>Plugins</strong>\n${plugins}` +
+      (C.launchOffer.enabled ? `\n\n🎁 ${H.escapeHtml(C.launchOffer.text)}` : ""), 600);
     mainMenu("¿Qué te gustaría hacer?");
   }
 
@@ -93,7 +97,7 @@
   }
 
   async function showPayments() {
-    await bot(`Aceptamos:\n\n${H.paymentMethods().map(paymentDetail).join("\n\n")}\n\nDespués de pagar, envía tu comprobante por WhatsApp 🙌`, 600);
+    await bot(`Aceptamos:\n\n${H.paymentMethods().map(paymentDetail).join("\n\n")}\n\nSe paga en 2 cuotas: 50% al empezar y 50% al terminar. Envía tu comprobante por WhatsApp 🙌`, 600);
     mainMenu("¿Algo más?");
   }
 
@@ -185,7 +189,7 @@
     placeholder();
     const s = C.services.find((x) => x.id === booking.serviceId);
     const d = H.deposit(s);
-    await bot(`💳 ¿Cómo pagarás el adelanto de <strong>${C.currencySymbol} ${d.pen} / $${d.usd} USD</strong> (${C.payments.depositPercent}%)?`);
+    await bot(`💳 Pagas en 2 cuotas: <strong>${C.currencySymbol} ${d.pen}</strong> al empezar y <strong>${C.currencySymbol} ${d.rest}</strong> al terminar. ¿Por dónde pagarás?`);
     options(H.paymentMethods().map((m) => ({ label: m, action: () => { booking.payment = m; askNotes(); } })));
   }
 
@@ -211,8 +215,7 @@
       `Nombre: ${H.escapeHtml(booking.name)}` +
       (booking.email ? `\nCorreo: ${H.escapeHtml(booking.email)}` : "") +
       `\nPago: ${H.escapeHtml(booking.payment)}`, 700);
-    await bot(`Datos de pago:\n${paymentDetail(booking.payment)}` +
-      (booking.payment === "PayPal" ? `\n<a class="btn btn-paypal" href="${H.paypalLink(H.deposit(s).usd)}" target="_blank" rel="noopener">Pagar $${H.deposit(s).usd} en PayPal</a>` : ""));
+    await bot(`Datos de pago:\n${paymentDetail(booking.payment)}`);
     await bot(`Pulsa el botón para enviarme tu reserva por WhatsApp. Te confirmo el horario y te envío el link 🙌\n<a class="btn" href="${H.waLink(H.bookingMessage(booking))}" target="_blank" rel="noopener">Confirmar por WhatsApp</a>`);
     options([
       { label: "✏️ Cambiar algo", action: askService },
@@ -222,20 +225,19 @@
 
   /* ---------- Texto libre ---------- */
   const intents = [
-    { re: /reserv|agend|cita|sesi[oó]n|turno|separar/, action: askService },
-    { re: /precio|cu[aá]nto|costo|tarifa|cobras/, action: showPrices },
-    { re: /pago|pagar|yape|plin|paypal|transfer|banco|cuenta/, action: showPayments },
+    { re: /oferta|promo|gratis|descuento/, faq: "oferta" },
+    { re: /entrega|archivo|cu[aá]ndo recibo/, faq: "entrega" },
+    { re: /stems|licencia|exclusiv/, faq: "stems" },
+    { re: /precio|cu[aá]nto|costo|tarifa|cobras|beat|plugin|orb|omni/, action: showPrices },
+    { re: /reserv|agend|cita|sesi[oó]n|turno|separar|mix|mezcla|master/, action: askService },
+    { re: /pago|pagar|yape|plin|paypal|transfer|banco|cuenta|cuota/, action: showPayments },
     { re: /whats|hablar|contact|humano|persona/, action: talkWhatsApp },
     { re: /horario|hora|d[ií]as|disponib/, action: async () => {
         const days = C.availableDays.map((d) => ["dom", "lun", "mar", "mié", "jue", "vie", "sáb"][d]).join(", ");
         await bot(`Atiendo ${days} en estos horarios (Perú): ${C.timeSlots.join(", ")}.`);
         mainMenu("¿Quieres reservar?");
       } },
-    { re: /revisi|cambio/, faq: 2 },
-    { re: /reprogram|cancel|mover/, faq: 3 },
-    { re: /virtual|online|meet|zoom|discord/, faq: 1 },
-    { re: /derecho|licencia|exclusiv/, faq: 5 },
-    { re: /extranjer|fuera|d[oó]lar|usd/, faq: 4 },
+    { re: /virtual|online|meet|zoom|discord/, faq: "virtual" },
     { re: /hola|buenas|hey|saludos/, action: () => mainMenu("¡Hola! 😄 ¿En qué te ayudo?") },
     { re: /gracias|genial|ok|perfecto/, action: () => mainMenu("¡Con gusto! 🎧 ¿Algo más?") }
   ];
@@ -273,8 +275,9 @@
     const hit = intents.find((i) => i.re.test(t));
     opts.innerHTML = "";
     if (!hit) return mainMenu("Mmm, no estoy seguro de entenderte 🤔. Elige una opción o escríbeme por WhatsApp:");
-    if (hit.faq !== undefined && C.faq[hit.faq]) {
-      await bot(H.escapeHtml(C.faq[hit.faq].a));
+    if (hit.faq) {
+      const f = C.faq.find((x) => x.key === hit.faq);
+      if (f) await bot(H.escapeHtml(f.a));
       return mainMenu("¿Te ayudo con algo más?");
     }
     return hit.action();

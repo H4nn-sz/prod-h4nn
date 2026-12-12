@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>prod.h4nn — Producción musical | Reserva tu sesión</title>
-  <meta name="description" content="prod.h4nn: producción musical, beats personalizados, mezcla y master. Reserva tu sesión virtual y paga con Yape, Plin, PayPal o transferencia." />
+  <meta name="description" content="prod.h4nn: producción musical, beats personalizados, mezcla y master. Reserva tu cita virtual y paga en 2 cuotas con Yape o Plin." />
   <meta property="og:title" content="prod.h4nn — Producción musical" />
   <meta property="og:description" content="Reserva tu sesión de producción musical virtual." />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
@@ -19,6 +19,8 @@
     <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">☰</button>
     <nav class="nav-links" id="navLinks">
       <a href="#servicios">Servicios</a>
+      <a href="#beats">Beats</a>
+      <a href="#plugins">Plugins</a>
       <a href="#proceso">Cómo funciona</a>
       <a href="#portafolio">Portafolio</a>
       <a href="#pagos">Pagos</a>
@@ -37,6 +39,7 @@
         <p class="eyebrow">Productor musical · <span id="heroCity">Lima, Perú</span></p>
         <h1 class="hero-title"><span data-artist>prod.h4nn</span></h1>
         <p class="hero-sub" id="heroTagline">Producción musical, mezcla y master con sonido profesional.</p>
+        <p class="offer" id="offer" hidden></p>
         <div class="eq" aria-hidden="true">
           <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
         </div>
@@ -45,9 +48,9 @@
           <button class="btn btn-ghost" data-open-chat>💬 Agendar con el asistente</button>
         </div>
         <ul class="hero-stats">
-          <li><strong>100%</strong><span>Sesiones online</span></li>
-          <li><strong>48h</strong><span>Respuesta máx.</span></li>
-          <li><strong>2</strong><span>Revisiones incluidas</span></li>
+          <li><strong>S/ 30</strong><span>Beats desde</span></li>
+          <li><strong>50/50</strong><span>Pago en 2 cuotas</span></li>
+          <li><strong>100%</strong><span>Citas virtuales</span></li>
         </ul>
       </div>
     </section>
@@ -56,8 +59,26 @@
     <section class="section" id="servicios">
       <div class="container">
         <h2 class="section-title">Servicios</h2>
-        <p class="section-sub">Precios referenciales. Se separa la cita con un adelanto.</p>
+        <p class="section-sub">Pago en 2 cuotas: 50% al empezar y 50% al terminar.</p>
         <div class="cards" id="servicesGrid"></div>
+      </div>
+    </section>
+
+    <!-- BEATS -->
+    <section class="section alt" id="beats">
+      <div class="container">
+        <h2 class="section-title">Licencias de beats</h2>
+        <p class="section-sub">Elige el formato que necesitas.</p>
+        <div class="cards" id="beatsGrid"></div>
+      </div>
+    </section>
+
+    <!-- PLUGINS -->
+    <section class="section" id="plugins">
+      <div class="container narrow">
+        <h2 class="section-title">Plugins</h2>
+        <p class="section-sub">Precios en soles y dólares.</p>
+        <div class="cards" id="pluginsGrid"></div>
       </div>
     </section>
 
@@ -67,8 +88,8 @@
         <h2 class="section-title">Cómo funciona</h2>
         <div class="steps">
           <div class="step"><span class="step-n">01</span><h3>Reserva</h3><p>Elige servicio, fecha y hora con el formulario o el chatbot.</p></div>
-          <div class="step"><span class="step-n">02</span><h3>Paga el adelanto</h3><p>Yape, Plin, PayPal o transferencia. Envía tu comprobante por WhatsApp.</p></div>
-          <div class="step"><span class="step-n">03</span><h3>Sesión virtual</h3><p>Recibes el link de Meet, Zoom o Discord y creamos tu música.</p></div>
+          <div class="step"><span class="step-n">02</span><h3>Paga el 50%</h3><p>Por Yape o Plin al empezar. El otro 50% al terminar.</p></div>
+          <div class="step"><span class="step-n">03</span><h3>Creamos y entregamos</h3><p>Coordinamos por Meet, Zoom o Discord. Recibes los archivos finales con el último pago.</p></div>
         </div>
       </div>
     </section>
@@ -90,8 +111,8 @@
           <p>Completa el formulario y se abrirá WhatsApp con tu reserva lista para enviar. Te confirmo disponibilidad y el link de la sesión.</p>
           <ul class="checklist">
             <li>Horario en hora de Perú (GMT-5)</li>
-            <li>Adelanto de <span id="depositPct">50</span>% para separar</li>
-            <li>Reprogramación gratis con 24h de anticipación</li>
+            <li><span id="depositPct">50</span>% al empezar y el resto al terminar, por Yape o Plin</li>
+            <li>Archivos finales al completar el pago</li>
           </ul>
           <button class="btn btn-ghost" data-open-chat>¿Prefieres el chatbot? 💬</button>
         </div>
@@ -135,7 +156,7 @@
     <section class="section" id="pagos">
       <div class="container">
         <h2 class="section-title">Métodos de pago</h2>
-        <p class="section-sub">Después de pagar, envía tu comprobante por WhatsApp para confirmar tu cita.</p>
+        <p class="section-sub">50% al empezar y 50% al terminar. Envía tu comprobante por WhatsApp.</p>
         <div class="pay-grid" id="payGrid"></div>
       </div>
     </section>

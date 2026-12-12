@@ -46,11 +46,12 @@
     return out;
   }
   function price(s) {
-    return `${C.currencySymbol} ${s.pricePEN} / $${s.priceUSD} USD`;
+    return `${C.currencySymbol} ${s.pricePEN}` + (s.priceUSD ? ` / US$ ${s.priceUSD}` : "");
   }
+  // Primera cuota (al empezar) y segunda (al terminar)
   function deposit(s) {
-    const p = C.payments.depositPercent / 100;
-    return { pen: Math.ceil(s.pricePEN * p), usd: Math.ceil(s.priceUSD * p) };
+    const pen = Math.ceil((s.pricePEN * C.payments.depositPercent) / 100);
+    return { pen, rest: s.pricePEN - pen };
   }
   function paymentMethods() {
     const P = C.payments, m = [];
@@ -79,7 +80,9 @@
       `• Nombre: ${b.name}`,
       b.email ? `• Correo: ${b.email}` : null,
       `• Pago: ${b.payment}`,
-      `• Adelanto (${C.payments.depositPercent}%): ${C.currencySymbol} ${dep.pen} / $${dep.usd} USD`,
+      `• 1ra cuota (al empezar): ${C.currencySymbol} ${dep.pen}`,
+      `• 2da cuota (al terminar): ${C.currencySymbol} ${dep.rest}`,
+      C.launchOffer.enabled ? `• Quiero consultar la oferta de lanzamiento (master gratis)` : null,
       b.notes ? `• Idea: ${b.notes}` : null,
       ``,
       `¿Está disponible ese horario?`
@@ -113,7 +116,7 @@
       <h3>${escapeHtml(s.name)}</h3>
       <span class="meta">⏱ ${escapeHtml(s.duration)}</span>
       <p>${escapeHtml(s.description)}</p>
-      <div class="price">${C.currencySymbol} ${s.pricePEN} <small>/ $${s.priceUSD} USD</small></div>
+      <div class="price">${s.oldPricePEN ? `<s>${C.currencySymbol} ${s.oldPricePEN}</s> ` : ""}${C.currencySymbol} ${s.pricePEN}</div>
       <a href="#reservar" class="btn btn-ghost" data-pick="${s.id}">Reservar</a>
     </article>`).join("");
 
@@ -121,6 +124,25 @@
     $("#fService").value = a.dataset.pick;
     updateTotal();
   }));
+
+  /* ---------- Beats y plugins ---------- */
+  const buyCard = (title, note, priceHtml, message) => `
+    <article class="card reveal">
+      <h3>${escapeHtml(title)}</h3>
+      <p>${escapeHtml(note)}</p>
+      <div class="price">${priceHtml}</div>
+      <a class="btn btn-ghost" target="_blank" rel="noopener" href="${waLink(message)}">Comprar por WhatsApp</a>
+    </article>`;
+  $("#beatsGrid").innerHTML = C.beats.map((b) => buyCard(b.name, b.note || "Licencia de beat",
+    `${C.currencySymbol} ${b.pricePEN}`,
+    `Hola ${C.artistName}! Quiero la licencia ${b.name} de un beat (${C.currencySymbol} ${b.pricePEN}).`)).join("");
+  $("#pluginsGrid").innerHTML = C.plugins.map((p) => buyCard(p.name, "Plugin",
+    `${C.currencySymbol} ${p.pricePEN} <small>/ US$ ${p.priceUSD}</small>`,
+    `Hola ${C.artistName}! Quiero el plugin ${p.name} (${C.currencySymbol} ${p.pricePEN}).`)).join("");
+
+  const offer = $("#offer");
+  offer.textContent = "🎁 " + C.launchOffer.text;
+  offer.hidden = !C.launchOffer.enabled;
 
   /* ---------- Portafolio ---------- */
   const port = C.portfolio.length
@@ -216,7 +238,7 @@
     const s = C.services.find((x) => x.id === fService.value);
     if (!s) return;
     const d = deposit(s);
-    $("#formTotal").innerHTML = `Total: <strong>${price(s)}</strong> · Adelanto ${C.payments.depositPercent}%: <strong>${C.currencySymbol} ${d.pen} / $${d.usd}</strong>`;
+    $("#formTotal").innerHTML = `Total: <strong>${price(s)}</strong> · Al empezar: <strong>${C.currencySymbol} ${d.pen}</strong> · Al terminar: <strong>${C.currencySymbol} ${d.rest}</strong>`;
   }
   fService.addEventListener("change", updateTotal);
   updateTotal();

@@ -1,6 +1,6 @@
 # prod.h4nn — Landing de producción musical
 
-Landing estática para reservar sesiones de producción musical (virtuales o presenciales), con chatbot de reservas, confirmación por WhatsApp y pagos con Yape, Plin, PayPal y transferencia bancaria.
+Landing estática para reservar sesiones de producción musical (virtuales o presenciales), con chatbot de reservas, confirmación por WhatsApp y pagos en 2 cuotas por Yape o Plin. PayPal y transferencia están incluidos pero desactivados.
 
 🌐 **Sitio:** https://h4nn-sz.github.io/prod-h4nn/
 
@@ -12,12 +12,14 @@ Todo se edita en **`js/config.js`**:
 |---|---|
 | `whatsapp` | Tu número con código de país, solo dígitos (ej. `51987654321`). Aquí llegan las reservas. |
 | `email`, `social` | Correo y redes sociales. |
-| `services` | Servicios, descripción, duración y precios en soles y dólares. |
+| `services` | Servicios con cita y precios en soles. |
+| `beats`, `plugins` | Licencias de beats y plugins. |
+| `launchOffer` | Oferta de lanzamiento (`enabled: false` para quitarla). |
 | `availableDays`, `timeSlots` | Días (0 = domingo … 6 = sábado) y horas disponibles. |
 | `payments.yape` / `plin` | Número y titular. |
 | `payments.paypal.username` | Tu usuario de paypal.me. |
 | `payments.bank.accounts` | Cuentas y CCI. |
-| `payments.depositPercent` | % de adelanto para separar la cita. |
+| `payments.depositPercent` | % de la primera cuota; el resto se paga al terminar. |
 | `portfolio` | Videos de YouTube (`https://www.youtube.com/embed/ID`) o embeds de SoundCloud. |
 | `faq` | Preguntas frecuentes (el chatbot también las usa). |
 
@@ -27,7 +29,7 @@ Todo se edita en **`js/config.js`**:
 
 1. El cliente elige servicio, modalidad, fecha, hora y método de pago (formulario o chatbot).
 2. Se abre WhatsApp con un mensaje ya escrito con todos los datos de la reserva.
-3. Confirmas la disponibilidad, recibes el adelanto y envías el link de Meet, Zoom o Discord.
+3. Confirmas la disponibilidad, recibes la primera cuota y envías el link de Meet, Zoom o Discord.
 
 ## Publicar cambios
 
