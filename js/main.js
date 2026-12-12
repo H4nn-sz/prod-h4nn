@@ -136,9 +136,22 @@
   $("#beatsGrid").innerHTML = C.beats.map((b) => buyCard(b.name, b.note || "Licencia de beat",
     `${C.currencySymbol} ${b.pricePEN}`,
     `Hola ${C.artistName}! Quiero la licencia ${b.name} de un beat (${C.currencySymbol} ${b.pricePEN}).`)).join("");
-  $("#pluginsGrid").innerHTML = C.plugins.map((p) => buyCard(p.name, "Plugin",
-    `${C.currencySymbol} ${p.pricePEN} <small>/ US$ ${p.priceUSD}</small>`,
-    `Hola ${C.artistName}! Quiero el plugin ${p.name} (${C.currencySymbol} ${p.pricePEN}).`)).join("");
+  $("#pluginsGrid").innerHTML = C.plugins.map((p) => `
+    <article class="card plugin-card reveal">
+      <a class="plugin-media" href="${escapeHtml(p.url)}" target="_blank" rel="noopener" aria-label="Ver ${escapeHtml(p.name)}">
+        <img src="${escapeHtml(p.image)}" alt="Plugin ${escapeHtml(p.name)}" loading="lazy" onerror="this.remove()" />
+        <span class="plugin-tag">${escapeHtml(p.tag || "Plugin")}</span>
+      </a>
+      <div class="plugin-body">
+        <h3>${escapeHtml(p.name)}</h3>
+        <p>${escapeHtml(p.description || "")}</p>
+        <div class="price">${C.currencySymbol} ${p.pricePEN} <small>/ US$ ${p.priceUSD}</small></div>
+        <div class="plugin-actions">
+          <a class="btn" href="${escapeHtml(p.url)}" target="_blank" rel="noopener">Ver plugin ↗</a>
+          <a class="btn btn-ghost" target="_blank" rel="noopener" href="${waLink(`Hola ${C.artistName}! Quiero el plugin ${p.name} (${C.currencySymbol} ${p.pricePEN}).`)}">WhatsApp</a>
+        </div>
+      </div>
+    </article>`).join("");
 
   const offer = $("#offer");
   offer.textContent = "🎁 " + C.launchOffer.text;
@@ -286,7 +299,7 @@
 
   /* ---------- Animaciones al hacer scroll ---------- */
   $$(".kicker, .section-title, .section-sub, .step, .booking-form").forEach((el) => el.classList.add("reveal"));
-  $$(".cards, .steps, .pay-grid, .portfolio, .faq").forEach((g) =>
+  $$(".cards, .plugin-grid, .steps, .pay-grid, .portfolio, .faq").forEach((g) =>
     [...g.children].forEach((c, i) => c.style.setProperty("--delay", `${Math.min(i, 6) * 0.08}s`)));
   const io = "IntersectionObserver" in window
     ? new IntersectionObserver((entries) => entries.forEach((en) => {

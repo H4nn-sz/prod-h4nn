@@ -99,7 +99,7 @@
     }
     tree = { root: branch(0, H * 0.2, W < 600 ? 5 : 8, 0), maxDepth };
     specks = Array.from({ length: W < 600 ? 22 : 45 }, () => ({
-      x: rand() * W, y: rand() * H, r: 0.4 + rand() * 1.4, v: 6 + rand() * 14, a: 0.15 + rand() * 0.45, p: rand() * 6.28
+      x: rand() * W, y: rand() * H, r: 0.4 + rand() * 1.4, v: 6 + rand() * 14, a: 0.15 + rand() * 0.45, p: rand() * 6.28, c: rand() < 0.35
     }));
   }
 
@@ -122,7 +122,8 @@
     const x2 = x + Math.sin(a) * len;
     const y2 = y - Math.cos(a) * len;
     const k = 1 - node.depth / (tree.maxDepth + 1);
-    ctx.strokeStyle = `rgba(255,255,255,${(0.1 + 0.45 * k).toFixed(3)})`;
+    const m = node.depth / tree.maxDepth; // 0 = tronco blanco, 1 = puntas de color
+    ctx.strokeStyle = `rgba(${Math.round(255 - 98 * m)},${Math.round(255 - 163 * m)},255,${(0.12 + 0.45 * k).toFixed(3)})`;
     ctx.lineWidth = Math.max(0.35, node.width);
     ctx.shadowBlur = node.depth < 3 ? 14 : 0;
     ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x2, y2); ctx.stroke();
@@ -130,8 +131,8 @@
     if (progress === 1 && node.depth >= 3) {
       const pulse = (Math.sin(t * 1.4 - node.depth * 0.9 + node.phase) + 1) / 2;
       if (pulse > 0.93) {
-        ctx.fillStyle = `rgba(255,255,255,${((pulse - 0.93) * 10).toFixed(3)})`;
-        ctx.beginPath(); ctx.arc(x2, y2, 1.6, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = `rgba(190,150,255,${((pulse - 0.93) * 12).toFixed(3)})`;
+        ctx.beginPath(); ctx.arc(x2, y2, 2, 0, Math.PI * 2); ctx.fill();
       }
     }
     if (progress === 1) node.kids.forEach((kid) => drawBranch(kid, x2, y2, a, grown, t));
@@ -141,13 +142,13 @@
     const t = (now - start) / 1000;
     ctx.clearRect(0, 0, W, H);
     ctx.lineCap = "round";
-    ctx.shadowColor = "rgba(255,255,255,.6)";
+    ctx.shadowColor = "rgba(157,92,255,.8)";
     const grown = (Math.min(t, GROW) / GROW) * (tree.maxDepth + 1);
     drawBranch(tree.root, W / 2, H + 4, 0, grown, t);
     ctx.shadowBlur = 0;
     specks.forEach((s) => {
       const y = ((s.y - t * s.v) % H + H) % H;
-      ctx.fillStyle = `rgba(255,255,255,${(s.a * (0.6 + 0.4 * Math.sin(t + s.p))).toFixed(3)})`;
+      ctx.fillStyle = `rgba(${s.c ? "170,120,255" : "255,255,255"},${(s.a * (0.6 + 0.4 * Math.sin(t + s.p))).toFixed(3)})`;
       ctx.beginPath(); ctx.arc(s.x, y, s.r, 0, Math.PI * 2); ctx.fill();
     });
   }

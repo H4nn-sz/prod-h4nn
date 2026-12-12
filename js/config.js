@@ -39,8 +39,22 @@ window.SITE_CONFIG = {
   ],
 
   plugins: [
-    { name: "Orb", priceUSD: 25, pricePEN: 79 },
-    { name: "Omni", priceUSD: 15, pricePEN: 49 }
+    {
+      name: "Orb",
+      tag: "VST3 · IA",
+      description: "Dos modelos de IA en un VST3: Astra construye el sonido que describes y CLYRA arma tu cadena de efectos.",
+      url: "https://offszn.lat/plugins/orb",
+      image: "https://offszn.lat/images/plugins/orb/card.jpg",
+      priceUSD: 25, pricePEN: 79
+    },
+    {
+      name: "Omni",
+      tag: "VST3 · Mastering",
+      description: "Mastering todo en uno: loudness, EQ, glue, estéreo y Reference Match con presets por género.",
+      url: "https://offszn.lat/plugins/omni",
+      image: "https://offszn.lat/plugins/omni.png",
+      priceUSD: 15, pricePEN: 49
+    }
   ],
 
   // Pon enabled: false cuando ya se hayan cubierto los 3 cupos
