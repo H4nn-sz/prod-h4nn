@@ -167,9 +167,9 @@
   if (P.yape.enabled) cards.push(`
     <div class="pay-card reveal">
       <h3><span class="pay-logo yape">Y</span>Yape</h3>
-      <img class="pay-qr" src="${escapeHtml(P.yape.qrImage)}" alt="QR de Yape" loading="lazy" />
+      ${P.yape.qrImage ? `<img class="pay-qr" src="${escapeHtml(P.yape.qrImage)}" alt="QR de Yape" loading="lazy" />` : ""}
       ${copyRow("Número", P.yape.number)}
-      <p class="muted">Titular: ${escapeHtml(P.yape.holder)}</p>
+      ${P.yape.holder ? `<p class="muted">Titular: ${escapeHtml(P.yape.holder)}</p>` : ""}
     </div>`);
   if (P.plin.enabled) cards.push(`
     <div class="pay-card reveal">
@@ -221,7 +221,7 @@
   $("#socials").innerHTML = Object.entries(C.social)
     .filter(([, url]) => url)
     .map(([k, url]) => `<a href="${escapeHtml(url)}" target="_blank" rel="noopener" aria-label="${k}">${icons[k] || k}</a>`)
-    .join("") + `<a href="mailto:${escapeHtml(C.email)}" aria-label="email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></a>`;
+    .join("") + (C.email ? `<a href="mailto:${escapeHtml(C.email)}" aria-label="email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></a>` : "");
 
   /* ---------- Formulario de reserva ---------- */
   const fService = $("#fService"), fModality = $("#fModality"), fDate = $("#fDate"),

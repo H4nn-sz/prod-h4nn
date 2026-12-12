@@ -86,7 +86,7 @@
   function paymentDetail(method) {
     const P = C.payments;
     switch (method) {
-      case "Yape": return `<strong>Yape</strong>: ${H.escapeHtml(P.yape.number)} (${H.escapeHtml(P.yape.holder)})`;
+      case "Yape": return `<strong>Yape</strong>: ${H.escapeHtml(P.yape.number)} ${P.yape.holder ? `(${H.escapeHtml(P.yape.holder)})` : ""}`;
       case "Plin": return `<strong>Plin</strong>: ${H.escapeHtml(P.plin.number)} (${H.escapeHtml(P.plin.holder)})`;
       case "PayPal": return `<strong>PayPal</strong>: <a href="${H.paypalLink()}" target="_blank" rel="noopener" style="color:var(--accent-2)">paypal.me/${H.escapeHtml(P.paypal.username)}</a>`;
       case "Transferencia bancaria":

@@ -1,6 +1,6 @@
 # prod.h4nn — Landing de producción musical
 
-Landing estática para reservar sesiones de producción musical (virtuales o presenciales), con chatbot de reservas, confirmación por WhatsApp y pagos en 2 cuotas por Yape o Plin. PayPal y transferencia están incluidos pero desactivados.
+Landing estática para reservar sesiones de producción musical (virtuales o presenciales), con chatbot de reservas, confirmación por WhatsApp y pagos en 2 cuotas por Yape. Plin, PayPal y transferencia están incluidos pero desactivados.
 
 🌐 **Sitio:** https://h4nn-sz.github.io/prod-h4nn/
 
@@ -23,7 +23,7 @@ Todo se edita en **`js/config.js`**:
 | `portfolio` | Videos de YouTube (`https://www.youtube.com/embed/ID`) o embeds de SoundCloud. |
 | `faq` | Preguntas frecuentes (el chatbot también las usa). |
 
-**QR de Yape:** reemplaza `assets/yape-qr.svg` por tu QR (por ejemplo `assets/yape-qr.png`) y actualiza `payments.yape.qrImage`.
+**QR de Yape:** sube la imagen a `assets/` (por ejemplo `assets/yape-qr.png`) y pon esa ruta en `payments.yape.qrImage`.
 
 ## Cómo funciona la reserva
 

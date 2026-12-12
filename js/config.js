@@ -10,9 +10,9 @@ window.SITE_CONFIG = {
   timezone: "America/Lima",
   currencySymbol: "S/",
 
-  // WhatsApp: código de país + número, SOLO dígitos (EDITA). Ej: 51987654321
-  whatsapp: "51999999999",
-  email: "contacto@ejemplo.com", // EDITA
+  // WhatsApp: código de país + número, SOLO dígitos. Ej: 51987654321
+  whatsapp: "51952467395",
+  email: "", // opcional
 
   social: {
     instagram: "https://instagram.com/prod.h4nn", // EDITA
@@ -62,12 +62,12 @@ window.SITE_CONFIG = {
   payments: {
     yape: {
       enabled: true,
-      number: "999 999 999",
-      holder: "Nombre Titular",
-      qrImage: "assets/yape-qr.svg" // reemplaza por tu QR real (png/jpg)
+      number: "952 467 395",
+      holder: "", // opcional: nombre del titular
+      qrImage: "" // opcional: sube tu QR a assets/ y pon aquí su ruta, ej. "assets/yape-qr.png"
     },
     plin: {
-      enabled: true,
+      enabled: false,
       number: "999 999 999",
       holder: "Nombre Titular"
     },
@@ -93,8 +93,8 @@ window.SITE_CONFIG = {
   ],
 
   faq: [
-    { key: "reserva", q: "¿Cómo separo mi cita?", a: "Elige servicio, fecha y hora en el formulario o en el chatbot, confirma por WhatsApp y paga el 50% al empezar por Yape o Plin." },
-    { key: "pago", q: "¿Cómo se paga?", a: "En 2 cuotas por Yape o Plin: 50% al empezar y 50% al terminar." },
+    { key: "reserva", q: "¿Cómo separo mi cita?", a: "Elige servicio, fecha y hora en el formulario o en el chatbot, confirma por WhatsApp y paga el 50% al empezar por Yape." },
+    { key: "pago", q: "¿Cómo se paga?", a: "En 2 cuotas por Yape: 50% al empezar y 50% al terminar." },
     { key: "entrega", q: "¿Cuándo recibo mis archivos?", a: "Los archivos finales se entregan cuando llega el último pago." },
     { key: "virtual", q: "¿Las sesiones virtuales cómo funcionan?", a: "Coordinamos por Google Meet, Zoom o Discord. Te envío el link al confirmar tu cita." },
     { key: "stems", q: "¿Qué licencias de beats incluyen stems?", a: "WAV + stems, la licencia Exclusiva y el beat personalizado." },
