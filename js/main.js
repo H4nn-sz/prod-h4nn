@@ -153,7 +153,7 @@
       </div>`).join("")
     : ["Beat trap — demo", "Reggaetón — mezcla y master", "R&B — sesión en vivo"].map((t) => `
       <div class="port-item reveal">
-        <div class="port-placeholder"><div class="wave">${Array.from({ length: 28 }, () => `<i style="height:${10 + Math.round(Math.random() * 50)}px"></i>`).join("")}</div></div>
+        <div class="port-placeholder"><div class="wave">${Array.from({ length: 28 }, (_, i) => `<i style="--i:${i};height:${10 + Math.round(Math.random() * 50)}px"></i>`).join("")}</div></div>
         <h4>${t} <span class="muted small">· próximamente</span></h4>
       </div>`).join("");
   $("#portfolioGrid").innerHTML = port;
@@ -218,6 +218,18 @@
     youtube: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg>',
     spotify: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zm5.5 17.3a.7.7 0 0 1-1 .3c-2.8-1.7-6.4-2.1-10.6-1.2a.7.7 0 1 1-.3-1.4c4.6-1 8.5-.6 11.6 1.3.4.2.5.6.3 1zm1.5-3.3a.9.9 0 0 1-1.2.3c-3.2-2-8.2-2.6-12-1.4a.9.9 0 1 1-.5-1.7c4.4-1.3 9.8-.7 13.5 1.6.4.2.5.8.2 1.2zm.1-3.4C15.3 8.3 8.9 8.1 5.2 9.2a1.1 1.1 0 1 1-.6-2.1c4.3-1.3 11.3-1 15.7 1.6a1.1 1.1 0 0 1-1.2 1.9z"/></svg>'
   };
+  const handle = (url) => "@" + url.replace(/\/+$/, "").split("/").pop().replace(/^@/, "");
+  const labels = { instagram: "Instagram", tiktok: "TikTok", youtube: "YouTube", spotify: "Spotify" };
+  const waIcon = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>';
+  const socialRows = Object.entries(C.social).filter(([, url]) => url)
+    .map(([k, url]) => ({ name: labels[k] || k, url, icon: icons[k] || "", sub: handle(url) }));
+  socialRows.push({ name: "WhatsApp", url: waLink(`Hola ${C.artistName}! Vengo de tu página 🎧`), icon: waIcon, sub: C.payments.yape.number });
+  $("#socialList").innerHTML = socialRows.map((r, i) => `
+    <li class="reveal" style="--delay:${(i * 0.08).toFixed(2)}s"><a href="${escapeHtml(r.url)}" target="_blank" rel="noopener">
+      <span class="s-ico">${r.icon}</span><span class="s-name">${escapeHtml(r.name)}</span>
+      <span class="s-handle">${escapeHtml(r.sub)}</span><span class="s-arrow" aria-hidden="true">↗</span>
+    </a></li>`).join("");
+
   $("#socials").innerHTML = Object.entries(C.social)
     .filter(([, url]) => url)
     .map(([k, url]) => `<a href="${escapeHtml(url)}" target="_blank" rel="noopener" aria-label="${k}">${icons[k] || k}</a>`)
@@ -273,7 +285,9 @@
   $$("a", links).forEach((a) => a.addEventListener("click", () => links.classList.remove("open")));
 
   /* ---------- Animaciones al hacer scroll ---------- */
-  $$(".section-title, .section-sub, .step, .booking-form").forEach((el) => el.classList.add("reveal"));
+  $$(".kicker, .section-title, .section-sub, .step, .booking-form").forEach((el) => el.classList.add("reveal"));
+  $$(".cards, .steps, .pay-grid, .portfolio, .faq").forEach((g) =>
+    [...g.children].forEach((c, i) => c.style.setProperty("--delay", `${Math.min(i, 6) * 0.08}s`)));
   const io = "IntersectionObserver" in window
     ? new IntersectionObserver((entries) => entries.forEach((en) => {
         if (en.isIntersecting) { en.target.classList.add("visible"); io.unobserve(en.target); }
